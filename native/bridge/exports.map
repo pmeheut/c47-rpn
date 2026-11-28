@@ -1,0 +1,23 @@
+{ global:
+  c47rpn_model;
+  c47rpn_calc_model;
+  c47rpn_version;
+  c47rpn_start;
+  c47rpn_load_state;
+  c47rpn_save_state;
+  c47rpn_ai;
+  c47rpn_item_param;
+  c47rpn_stop;
+  c47rpn_save;
+  c47rpn_interrupt;
+  c47rpn_key_down;
+  c47rpn_key_up;
+  c47rpn_screen_serial;
+  c47rpn_screen_copy;
+  c47rpn_screen_glyphs;
+  c47rpn_clipboard_serial;
+  c47rpn_clipboard_copy;
+  c47rpn_keyboard_mode;
+  c47rpn_running;
+  c47rpn_key_label;
+  local: *; };

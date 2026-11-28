@@ -1,0 +1,2 @@
+C47__StandardFont.ttf, the C47 team's font, from the C47 engine (res/fonts).
+Copyright 2013-2026 The C47 and WP43 Team. Covered by the GPL V3 (the GNU General Public License version 3, under C47 RPN on this page).

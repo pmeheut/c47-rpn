@@ -1,0 +1,215 @@
+{
+  "formatVersion": 1,
+  "id": "c47-default",
+  "name": "C47 — default",
+  "models": [
+    "c47",
+    "r47"
+  ],
+  "colors": {
+    "body": "#2E2F33",
+    "lcd": "#D4D8CC",
+    "lcdInk": "#1C1F1A",
+    "lcdDim": "#7A8070",
+    "key": "#3C3E44",
+    "keyTop": "#4A4C53",
+    "softKey": "#55575E",
+    "legend": "#F2F2EE",
+    "gold": "#E8A93A",
+    "blue": "#7DB7F0",
+    "fKey": "#E09A2A",
+    "gKey": "#4A8FD8",
+    "shiftInk": "#000000"
+  },
+  "keyStyles": {
+    "default": {
+      "face": "key",
+      "faceTop": "keyTop",
+      "legend": "legend",
+      "legendF": "gold",
+      "legendG": "blue",
+      "fSize": 0.85,
+      "fMax": 0.28,
+      "primarySize": 0.4,
+      "primarySizeLong": 0.37,
+      "gSize": 0.248
+    },
+    "soft": {
+      "face": "softKey",
+      "faceTop": "softKey",
+      "legend": "legend",
+      "legendF": "gold",
+      "legendG": "blue",
+      "fSize": 0.85,
+      "fMax": 0.28,
+      "primarySize": 0.3,
+      "primarySizeLong": 0.3,
+      "gSize": 0.248
+    },
+    "f": {
+      "face": "fKey",
+      "faceTop": "fKey",
+      "legend": "shiftInk",
+      "legendF": "gold",
+      "legendG": "blue",
+      "fSize": 0.85,
+      "fMax": 0.28,
+      "primarySize": 0.4,
+      "primarySizeLong": 0.37,
+      "gSize": 0.248
+    },
+    "g": {
+      "face": "gKey",
+      "faceTop": "gKey",
+      "legend": "shiftInk",
+      "legendF": "gold",
+      "legendG": "blue",
+      "fSize": 0.85,
+      "fMax": 0.28,
+      "primarySize": 0.4,
+      "primarySizeLong": 0.37,
+      "gSize": 0.248
+    }
+  },
+  "keys": {
+    "F1": {
+      "style": "soft",
+      "primary": ""
+    },
+    "F2": {
+      "style": "soft",
+      "primary": ""
+    },
+    "F3": {
+      "style": "soft",
+      "primary": ""
+    },
+    "F4": {
+      "style": "soft",
+      "primary": ""
+    },
+    "F5": {
+      "style": "soft",
+      "primary": ""
+    },
+    "F6": {
+      "style": "soft",
+      "primary": ""
+    },
+    "27": {
+      "style": "f"
+    }
+  },
+  "modelKeys": {
+    "keys-c47": { "27": { "style": "f" }, "10": { "style": "default" }, "11": { "style": "default" } },
+    "keys-r47f_g": { "27": { "style": "default" }, "10": { "style": "f" }, "11": { "style": "g" } },
+    "keys-r47fg_g": { "27": { "style": "default" }, "10": { "style": "f" }, "11": { "style": "g" } },
+    "keys-r47fg_bk": { "27": { "style": "default" }, "10": { "style": "f" }, "11": { "style": "default" } },
+    "keys-r47bk_fg": { "27": { "style": "default" }, "10": { "style": "default" }, "11": { "style": "f" } }
+  },
+  "keyboards": {
+    "dm42": {
+      "grid": [
+        "F1 F1 F1 F1 F1 F2 F2 F2 F2 F2 F3 F3 F3 F3 F3 F4 F4 F4 F4 F4 F5 F5 F5 F5 F5 F6 F6 F6 F6 F6",
+        "0 0 0 0 0 1 1 1 1 1 2 2 2 2 2 3 3 3 3 3 4 4 4 4 4 5 5 5 5 5",
+        "6 6 6 6 6 7 7 7 7 7 8 8 8 8 8 9 9 9 9 9 10 10 10 10 10 11 11 11 11 11",
+        "12 12 12 12 12 12 12 12 12 12 13 13 13 13 13 14 14 14 14 14 15 15 15 15 15 16 16 16 16 16",
+        "17 17 17 17 17 17 18 18 18 18 18 18 19 19 19 19 19 19 20 20 20 20 20 20 21 21 21 21 21 21",
+        "22 22 22 22 22 22 23 23 23 23 23 23 24 24 24 24 24 24 25 25 25 25 25 25 26 26 26 26 26 26",
+        "27 27 27 27 27 27 28 28 28 28 28 28 29 29 29 29 29 29 30 30 30 30 30 30 31 31 31 31 31 31",
+        "32 32 32 32 32 32 33 33 33 33 33 33 34 34 34 34 34 34 35 35 35 35 35 35 36 36 36 36 36 36"
+      ],
+      "keyAspect": 0.21,
+      "labelStrip": 2.13,
+      "labelMin": 15,
+      "gap": 0.3,
+      "evenLabels": true,
+      "labelRule": 2,
+      "labelFace": 0.442
+    }
+  },
+  "variants": [
+    {
+      "id": "tablet",
+      "padding": [
+        16,
+        12,
+        16,
+        10
+      ],
+      "layout": {
+        "type": "column",
+        "gap": 14,
+        "children": [
+          {
+            "type": "display",
+            "minFraction": 0.22
+          },
+          {
+            "type": "keyboard",
+            "keyboard": "dm42",
+            "maxFraction": 0.78,
+            "maxKeyWidth": 22.0
+          }
+        ]
+      },
+      "when": {
+        "formFactors": [
+          "tablet"
+        ]
+      }
+    },
+    {
+      "id": "phone-upright",
+      "padding": [
+        10,
+        8,
+        10,
+        6
+      ],
+      "layout": {
+        "type": "column",
+        "gap": 10,
+        "children": [
+          {
+            "type": "display",
+            "minFraction": 0.24
+          },
+          {
+            "type": "keyboard",
+            "keyboard": "dm42",
+            "maxFraction": 0.82
+          }
+        ]
+      },
+      "when": {
+        "minAspect": 1.2
+      }
+    },
+    {
+      "id": "large-screen",
+      "padding": [
+        10,
+        8,
+        10,
+        6
+      ],
+      "layout": {
+        "type": "column",
+        "gap": 10,
+        "children": [
+          {
+            "type": "display",
+            "minFraction": 0.26
+          },
+          {
+            "type": "keyboard",
+            "keyboard": "dm42",
+            "maxFraction": 0.82,
+            "maxKeyWidth": 20.0
+          }
+        ]
+      }
+    }
+  ]
+}

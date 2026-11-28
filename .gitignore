@@ -1,0 +1,4 @@
+upstream/
+build/
+.dart_tool/
+*.o

@@ -1,0 +1,16 @@
+# App icons, made from design/icons (python3 design/icons/make_icons.py, then render the SVGs).
+# Icon A of design/icons. Regenerate: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/icon/icon.png"
+  android: true
+  adaptive_icon_background: "#2e2f33"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"
+  ios: true
+  remove_alpha_ios: true
+  macos:
+    generate: true
+    image_path: "assets/icon/icon_mac.png"
+  windows:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    icon_size: 256
