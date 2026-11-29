@@ -4,6 +4,7 @@
 #include <flutter_windows.h>
 
 #include "resource.h"
+#include "window_frame.h"
 
 namespace {
 
@@ -134,11 +135,19 @@ bool Win32Window::Create(const std::wstring& title,
   UINT dpi = FlutterDesktopGetDpiForMonitor(monitor);
   double scale_factor = dpi / 96.0;
 
-  HWND window = CreateWindow(
-      window_class, title.c_str(), WS_OVERLAPPEDWINDOW,
-      Scale(origin.x, scale_factor), Scale(origin.y, scale_factor),
-      Scale(size.width, scale_factor), Scale(size.height, scale_factor),
-      nullptr, nullptr, GetModuleHandle(nullptr), this);
+  int x = Scale(origin.x, scale_factor), y = Scale(origin.y, scale_factor);
+  int width = Scale(size.width, scale_factor), height = Scale(size.height, scale_factor);
+  // Where the window was last time, if it still fits a monitor (window_frame.h). Created there
+  // directly, so that it gets that monitor's DPI from the start.
+  RECT saved;
+  if (LoadWindowFrame(WS_OVERLAPPEDWINDOW, &saved)) {
+    x = saved.left;
+    y = saved.top;
+    width = saved.right - saved.left;
+    height = saved.bottom - saved.top;
+  }
+  HWND window = CreateWindow(window_class, title.c_str(), WS_OVERLAPPEDWINDOW, x, y,
+                             width, height, nullptr, nullptr, GetModuleHandle(nullptr), this);
 
   if (!window) {
     return false;

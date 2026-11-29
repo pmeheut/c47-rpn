@@ -719,12 +719,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> with WidgetsBinding
   }
 
   /// The current state for Saved states. When the engine cannot write it, nothing is saved: an
-  /// empty state saved in its place would look like a backup and hold nothing.
+  /// empty state saved in its place would look like a backup and hold nothing. Saved states
+  /// shows the exception's message ("Not done: …").
   Map<String, Object?> _currentState() {
     final text = _stateText();
     if (text == null) {
-      _note('The current state could not be written, so it was not saved.');
-      throw const FileSystemException('the calculator could not write its state');
+      throw const FileSystemException('the current state could not be written, so it was not saved');
     }
     return {'model': engine.model.id, 's47': text};
   }

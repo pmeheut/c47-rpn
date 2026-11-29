@@ -51,6 +51,7 @@ The engine's generated sources (constants, fonts, menu catalogs, version) are ke
 no machine needs the engine's generators. After updating the engine, regenerate them on the Mac with
 `native/gen/regenerate.sh` (needs `brew install meson gtk+3 gmp freetype xlsxio`).
 
+Release packages: `tools/release.conf`, for `../Common/tools/release` (its README).
 
 Third-party licences: NOTICES.md.
 

@@ -3,6 +3,7 @@
 #include <flutter_linux/flutter_linux.h>
 
 #include "flutter/generated_plugin_registrant.h"
+#include "window_frame.h"
 
 struct _MyApplication {
   GtkApplication parent_instance;
@@ -22,11 +23,12 @@ static void my_application_activate(GApplication* application) {
 
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
-  // Phone-like window, never smaller than the keyboard needs (see macOS Runner).
-  gtk_window_set_default_size(window, 420, 780);
+  // Phone-like window, never smaller than the keyboard needs (see macOS Runner), and where it
+  // was last time (window_frame.h).
+  window_frame_restore(window, 420, 780);
   GdkGeometry hints = {};
-  hints.min_width = 320;
-  hints.min_height = 560;
+  hints.min_width = kWindowMinWidth;
+  hints.min_height = kWindowMinHeight;
   gtk_window_set_geometry_hints(window, nullptr, &hints, GDK_HINT_MIN_SIZE);
 
   // If you want to use a header bar, uncomment the following lines.
