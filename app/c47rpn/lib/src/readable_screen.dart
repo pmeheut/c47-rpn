@@ -44,7 +44,7 @@ class ReadableScreen extends StatelessWidget {
         return Padding(
           padding: EdgeInsets.symmetric(horizontal: box.maxWidth * 0.02, vertical: 2),
           child: Column(children: [
-            SizedBox(height: statusH, child: _status(statusH)),
+            if (!model.drawnOverStatus) SizedBox(height: statusH, child: _status(statusH)),
             Expanded(child: model.graphic ? _picture() : _lines()),
             if (menuRows > menuFrom)
               Builder(builder: (context) {
@@ -204,7 +204,7 @@ class ReadableScreen extends StatelessWidget {
   /// The engine's own picture of the main area, scaled smoothly.
   Widget _picture() => CustomPaint(
         size: Size.infinite,
-        painter: _SmoothCrop(image, Rect.fromLTRB(0, ScreenModel.statusHeight.toDouble(), 400, model.menuTop.toDouble())),
+        painter: _SmoothCrop(image, Rect.fromLTRB(0, model.drawnOverStatus ? 0 : ScreenModel.statusHeight.toDouble(), 400, model.menuTop.toDouble())),
       );
 }
 

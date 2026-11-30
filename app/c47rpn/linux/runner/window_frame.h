@@ -69,6 +69,16 @@ static gboolean window_frame_closing(GtkWidget* window, GdkEvent*, gpointer) {
 // and keeps the frame from then on. Call before the window is shown.
 static void window_frame_restore(GtkWindow* window, int default_width, int default_height) {
   int width = default_width, height = default_height;
+  GdkDisplay* display = gtk_widget_get_display(GTK_WIDGET(window));
+  WindowFitRect areas[16];
+  int count = 0;
+  for (int i = 0; i < gdk_display_get_n_monitors(display) && count < 16; i++) {
+    GdkRectangle a;
+    gdk_monitor_get_workarea(gdk_display_get_monitor(display, i), &a);
+    areas[count++] = {a.x, a.y, a.width, a.height};
+  }
+  WindowFitRect r;
+  bool placed = false;
   g_autoptr(GKeyFile) file = g_key_file_new();
   g_autofree gchar* path = window_frame_path();
   if (g_key_file_load_from_file(file, path, G_KEY_FILE_NONE, nullptr)) {
@@ -76,21 +86,21 @@ static void window_frame_restore(GtkWindow* window, int default_width, int defau
                            g_key_file_get_integer(file, "window", "y", nullptr),
                            g_key_file_get_integer(file, "window", "width", nullptr),
                            g_key_file_get_integer(file, "window", "height", nullptr)};
-    GdkDisplay* display = gtk_widget_get_display(GTK_WIDGET(window));
-    WindowFitRect areas[16];
-    int count = 0;
-    for (int i = 0; i < gdk_display_get_n_monitors(display) && count < 16; i++) {
-      GdkRectangle a;
-      gdk_monitor_get_workarea(gdk_display_get_monitor(display, i), &a);
-      areas[count++] = {a.x, a.y, a.width, a.height};
-    }
-    WindowFitRect r;
     if (WindowFit(saved, areas, count, kWindowMinWidth, kWindowMinHeight, &r)) {
       width = r.w;
       height = r.h;
 #ifdef GDK_WINDOWING_X11
       if (GDK_IS_X11_DISPLAY(display)) gtk_window_move(window, r.x, r.y);
 #endif
+      placed = true;
+    }
+  }
+  // Nothing saved (or no longer on a screen): the default size, kept within the first screen.
+  if (!placed && count > 0) {
+    const WindowFitRect fallback = {areas[0].x, areas[0].y, width, height};
+    if (WindowFit(fallback, areas, 1, kWindowMinWidth, kWindowMinHeight, &r)) {
+      width = r.w;
+      height = r.h;
     }
   }
   gtk_window_set_default_size(window, width, height);

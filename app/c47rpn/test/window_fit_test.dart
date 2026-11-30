@@ -29,6 +29,7 @@ final cases = <(List<int>, List<List<int>>, List<int>?)>[
   ([0, 0, 200, 200], small, [0, 0, 320, 560]), // the minimum is kept even on a tiny screen
   ([10, 10, 0, 780], areas, null), // nothing saved
   ([-300, 600, 420, 780], areas, [0, 95, 420, 780]), // partly off the left and bottom
+  ([10, 10, 420, 800], [[0, 0, 1280, 732]], [10, 0, 420, 732]), // the default on a small screen
 ];
 
 String expected() =>

@@ -200,6 +200,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> with WidgetsBinding
   ScreenModel? readScreen() {
     final px = engine.takeScreen();
     if (px != null) {
+      _legendsAgain();
       _pixels = px;
       _model = ScreenModel.read(engine.glyphs(), px);
       _paint();
@@ -453,11 +454,26 @@ class _CalculatorScreenState extends State<CalculatorScreen> with WidgetsBinding
     }
     final px = engine.takeScreen();
     if (px != null) {
+      _legendsAgain();
       _pixels = px;
       _model = ScreenModel.read(engine.glyphs(), px);
       await _paint();
     }
   }
+
+  /// The legends change without a change of mode: USER mode on or off, a key assigned (ASN). The
+  /// screen is redrawn each time, so they are read again with each new screen.
+  void _legendsAgain() {
+    final legends = legendsOf(engine, _mode);
+    if (!_sameLegends(legends, _legends)) setState(() => _legends = legends);
+  }
+
+  static bool _sameLegends(Map<String, KeyLegend> a, Map<String, KeyLegend> b) =>
+      a.length == b.length &&
+      a.entries.every((e) {
+        final o = b[e.key];
+        return o != null && o.primary == e.value.primary && o.f == e.value.f && o.g == e.value.g && o.front == e.value.front;
+      });
 
   Future<void> _paint() async {
     final px = _pixels;

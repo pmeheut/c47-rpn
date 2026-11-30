@@ -38,6 +38,7 @@ class ScreenModel {
     required this.menu,
     required this.menuTop,
     required this.graphic,
+    this.drawnOverStatus = false,
     this.shiftRow,
   });
 
@@ -55,6 +56,10 @@ class ScreenModel {
 
   /// The main area shows more than text (a graph, a drawing): show the engine's picture there.
   final bool graphic;
+
+  /// A drawing reaches into the status line's rows (a program plotting on the whole screen, the
+  /// forum's spiral): the picture then starts at the top, and no status line is drawn over it.
+  final bool drawnOverStatus;
 
   /// The menu row f or g would use (1 or 2), which the engine marks with a dotted band just above
   /// the row below it; null when neither is pressed (the small underline).
@@ -95,12 +100,14 @@ class ScreenModel {
             }).toList()),
         ],
     ];
+    final graphic = _graphic(glyphs, pixels, menuTop);
     return ScreenModel(
       status: _runs(status, gap: 4),
       lines: _lines(main),
       menu: menu,
       menuTop: menuTop,
-      graphic: _graphic(glyphs, pixels, menuTop),
+      graphic: graphic,
+      drawnOverStatus: graphic && _strayInStatus(status, pixels),
       shiftRow: rows == 0 ? null : _shiftRow(pixels),
     );
   }
@@ -192,6 +199,23 @@ class ScreenModel {
       for (final l in groups)
         if (_runs(l.$3, gap: 8) case final runs when runs.isNotEmpty) ScreenLine(l.$1, l.$2, runs),
     ];
+  }
+
+  /// Dark pixels in the status line's rows that none of its glyphs explains, beyond a few: the
+  /// status line's own marks are glyphs; a row dark across most of the width is a rule.
+  static bool _strayInStatus(List<ScreenGlyph> status, Uint8List px) {
+    const w = Engine.width;
+    var stray = 0;
+    for (var y = 0; y < statusHeight; y++) {
+      var row = 0;
+      for (var x = 0; x < w; x++) {
+        if (px[y * w + x] == 0) continue;
+        if (status.any((g) => x >= g.x && x < g.x2 && y >= g.y && y < g.y2)) continue;
+        row++;
+      }
+      if (row < w / 2) stray += row;
+    }
+    return stray > 60;
   }
 
   /// Dark pixels in the main area that no glyph explains: graphs, drawings, matrix frames.
