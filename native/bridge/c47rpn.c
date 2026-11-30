@@ -617,6 +617,17 @@ int c47rpn_key_label(int key, int layer, char *dest, int size) {
   uint8_t utf8[64];
   stringToUtf8(indexOfItems[item].itemSoftmenuName, utf8);
   utf8[63] = 0;
+  // A key assigned in USER mode to a program, a variable or a menu holds XEQ, RCL or DYNMNU and keeps
+  // the name apart: the simulator shows that name instead (labelCaptionNormal), and so do we.
+  const int slot = layer <= C47RPN_LABEL_ALPHA_G ? layer : -1;   // userKeyLabel's order: primary, f, g, alpha, alpha f, alpha g
+  if(getSystemFlag(FLAG_USER) && slot >= 0 && userKeyLabelSize > 0
+     && (strcmp((char *)utf8, "XEQ") == 0 || strcmp((char *)utf8, "RCL") == 0 || strcmp((char *)utf8, "DYNMNU") == 0)) {
+    const uint8_t *name = getUserKeyLabelString(key * 6 + slot);
+    if(*name != 0 && stringByteLength((const char *)name) < 32) {
+      stringToUtf8((const char *)name, utf8);
+      utf8[63] = 0;
+    }
+  }
   strncpy(dest, (const char *)utf8, (size_t)size - 1);
   dest[size - 1] = 0;
   return item;
