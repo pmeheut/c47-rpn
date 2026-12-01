@@ -114,13 +114,18 @@ class ScreenModel {
 
   /// The band is three dotted pixel rows ending 2 px above the rule of the row below the marked
   /// one: rows 213-215 for f (over the plain row at 217), 190-192 for g (over the f row at 194).
+  /// Dotted: lit pixels across the screen but hardly ever side by side. Labels drawn in reverse
+  /// (DISP's IPART, RADIX. and FPART, the set options of P.FN and PLOT) fill those rows too, with
+  /// solid runs, and were taken for the band.
   static int? _shiftRow(Uint8List px) {
     bool dotted(int y) {
-      var n = 0;
+      var n = 0, together = 0;
       for (var x = 0; x < 400; x++) {
-        if (px[y * 400 + x] != 0) n++;
+        if (px[y * 400 + x] == 0) continue;
+        n++;
+        if (x > 0 && px[y * 400 + x - 1] != 0) together++;
       }
-      return n >= 150;
+      return n >= 150 && together * 4 < n;
     }
     for (final r in [1, 2]) {
       final rule = _menuRowTop - (r - 1) * _menuRowHeight;
