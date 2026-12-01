@@ -350,7 +350,15 @@ class _CalculatorScreenState extends State<CalculatorScreen> with WidgetsBinding
     _startModel(CalcModel.values.where((m) => m.id == _settingsData['model']).firstOrNull ?? widget.firstModel);
     _poll = Timer.periodic(const Duration(milliseconds: 16), (_) => _refresh());
     _aiLinkChanged();
+    // Answers to feedback sent from the app: asked for once per launch, silent when offline or
+    // when nothing was sent in the last 90 days.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) checkFeedbackReplies(context, app: c47App, replies: _feedbackReplies);
+    });
   }
+
+  /// The feedback conversations this copy of the app keeps (its reply codes and the answers).
+  late final FeedbackReplies _feedbackReplies = feedbackRepliesIn(widget.dataDir);
 
   void _startModel(CalcModel model) {
     engine = Engine.load(model)..start('${widget.dataDir}/${model.id}');
@@ -1047,6 +1055,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> with WidgetsBinding
             context,
             app: c47App,
             calculator: engine.model.label,
+            replies: _feedbackReplies,
             // The whole state file: what a report needs to reproduce what was seen.
             state: () {
               final text = _stateText();
